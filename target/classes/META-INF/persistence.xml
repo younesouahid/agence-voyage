@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://java.sun.com/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://java.sun.com/xml/ns/persistence
+                                 http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd"
+             version="2.0">
+
+    <persistence-unit name="jpa-config">
+        <description>Exemple avec Hibernate et JPA</description>
+
+        <!-- Entity classes -->
+        <class>org.eclipse.model.User</class>
+        <class>org.eclipse.model.Destination</class>
+        <class>org.eclipse.model.Flight</class>
+        <class>org.eclipse.model.Hotel</class>
+        <class>org.eclipse.model.Circuit</class>
+        <class>org.eclipse.model.FlightReservation</class>
+        <class>org.eclipse.model.HotelReservation</class>
+        <class>org.eclipse.model.CircuitReservation</class>
+        <class>org.eclipse.model.FlightPayment</class>
+        <class>org.eclipse.model.HotelPayment</class>
+        <class>org.eclipse.model.CircuitPayment</class>
+        <class>org.eclipse.model.FlightReview</class>
+        <class>org.eclipse.model.HotelReview</class>
+        <class>org.eclipse.model.CircuitReview</class>
+        <class>org.eclipse.model.FlightTicket</class>
+        <class>org.eclipse.model.HotelTicket</class>
+        <class>org.eclipse.model.CircuitTicket</class>
+
+        <!-- Exclude unlisted classes -->
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <!-- JPA / Hibernate properties -->
+        <properties>
+            <!-- Hibernate Dialect -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>
+            
+            <!-- Schema generation -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            
+            <!-- SQL logging -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            
+            <!-- JDBC connection -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/agence_voyage?createDatabaseIfNotExist=true"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="odamorfo@6464"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>

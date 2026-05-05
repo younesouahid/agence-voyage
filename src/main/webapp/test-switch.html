@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Direct Login/Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .view { 
+            display: none !important;
+            opacity: 0;
+            padding: 20px;
+            border: 3px solid #ddd;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        
+        .view.is-active { 
+            display: block !important;
+            opacity: 1;
+            border-color: #4CAF50;
+            background: #e8f5e9;
+        }
+        
+        button, a {
+            padding: 12px 24px;
+            margin: 10px 5px;
+            cursor: pointer;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+        }
+        
+        button:hover, a:hover {
+            background: #1976D2;
+        }
+        
+        .status {
+            background: #fff3cd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .console-log {
+            background: #263238;
+            color: #00ff00;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .console-log div {
+            margin: 5px 0;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #555;
+            margin-top: 0;
+        }
+        
+        .controls {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Direct de Switch Login/Register</h1>
+        
+        <div class="status">
+            <strong>Vue actuelle:</strong> <span id="currentView" style="font-weight: bold; color: #1976D2;">login</span>
+        </div>
+        
+        <div class="controls">
+            <button id="modePill" onclick="toggleView()">Sign up</button>
+            <button onclick="showLogin()">Force Login</button>
+            <button onclick="showRegister()">Force Register</button>
+            <button onclick="clearLog()">Clear Console</button>
+        </div>
+        
+        <div class="console-log" id="console"></div>
+        
+        <div id="loginView" class="view is-active">
+            <h2>🔐 Login View</h2>
+            <p>Ceci est le formulaire de connexion</p>
+            <p><strong>ID:</strong> loginView</p>
+            <p><strong>Classes:</strong> <span id="loginClasses">view is-active</span></p>
+            <a href="#" id="goRegister">Aller à Register →</a>
+        </div>
+        
+        <div id="registerView" class="view">
+            <h2>📝 Register View</h2>
+            <p>Ceci est le formulaire d'inscription</p>
+            <p><strong>ID:</strong> registerView</p>
+            <p><strong>Classes:</strong> <span id="registerClasses">view</span></p>
+            <a href="#" id="goLogin">← Retour à Login</a>
+        </div>
+    </div>
+    
+    <script>
+        // Custom console
+        function log(message, color = '#00ff00') {
+            const consoleDiv = document.getElementById('console');
+            const logEntry = document.createElement('div');
+            logEntry.style.color = color;
+            logEntry.textContent = new Date().toLocaleTimeString() + ' - ' + message;
+            consoleDiv.appendChild(logEntry);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+            console.log(message);
+        }
+        
+        function clearLog() {
+            document.getElementById('console').innerHTML = '';
+        }
+        
+        // Le vrai code
+        log("=== SCRIPT CHARGÉ ===", '#ffff00');
+        
+        const loginView = document.getElementById("loginView");
+        const registerView = document.getElementById("registerView");
+        const goRegister = document.getElementById("goRegister");
+        const goLogin = document.getElementById("goLogin");
+        const modePill = document.getElementById("modePill");
+        const currentView = document.getElementById("currentView");
+        const loginClasses = document.getElementById("loginClasses");
+        const registerClasses = document.getElementById("registerClasses");
+        
+        log("Éléments trouvés: " + (loginView ? "✓" : "✗") + " loginView, " + 
+            (registerView ? "✓" : "✗") + " registerView, " + 
+            (goRegister ? "✓" : "✗") + " goRegister, " + 
+            (goLogin ? "✓" : "✗") + " goLogin");
+        
+        function updateDisplay() {
+            if (loginClasses && loginView) {
+                loginClasses.textContent = loginView.className;
+            }
+            if (registerClasses && registerView) {
+                registerClasses.textContent = registerView.className;
+            }
+        }
+        
+        function show(view) {
+            log(">>> SWITCH vers: " + view.toUpperCase(), '#ffff00');
+            const isRegister = view === "register";
+            
+            if (loginView && registerView) {
+                // Retirer is-active
+                loginView.classList.remove("is-active");
+                registerView.classList.remove("is-active");
+                
+                // Forcer le display
+                loginView.style.display = "none";
+                registerView.style.display = "none";
+                
+                // Ajouter is-active
+                if (isRegister) {
+                    registerView.classList.add("is-active");
+                    registerView.style.display = "block";
+                    log("✓ Register view AFFICHÉ", '#00ff00');
+                } else {
+                    loginView.classList.add("is-active");
+                    loginView.style.display = "block";
+                    log("✓ Login view AFFICHÉ", '#00ff00');
+                }
+                
+                log("Login classes: " + loginView.className);
+                log("Login display: " + loginView.style.display);
+                log("Register classes: " + registerView.className);
+                log("Register display: " + registerView.style.display);
+                
+                updateDisplay();
+            }
+            
+            if (modePill) {
+                modePill.textContent = isRegister ? "Sign in" : "Sign up";
+            }
+            
+            if (currentView) {
+                currentView.textContent = view;
+            }
+        }
+        
+        function showLogin() {
+            show("login");
+        }
+        
+        function showRegister() {
+            show("register");
+        }
+        
+        function toggleView() {
+            const isRegisterOpen = registerView && registerView.classList.contains("is-active");
+            log("Toggle cliqué - current: " + (isRegisterOpen ? "register" : "login"));
+            show(isRegisterOpen ? "login" : "register");
+        }
+        
+        if (goRegister) {
+            log("✓ goRegister handler installé");
+            goRegister.addEventListener("click", function(e) {
+                e.preventDefault();
+                log(">>> CLIC sur goRegister <<<", '#ff00ff');
+                show("register");
+                return false;
+            });
+        }
+        
+        if (goLogin) {
+            log("✓ goLogin handler installé");
+            goLogin.addEventListener("click", function(e) {
+                e.preventDefault();
+                log(">>> CLIC sur goLogin <<<", '#ff00ff');
+                show("login");
+                return false;
+            });
+        }
+        
+        show("login");
+        log("=== INITIALISATION TERMINÉE ===", '#00ffff');
+    </script>
+</body>
+</html>
